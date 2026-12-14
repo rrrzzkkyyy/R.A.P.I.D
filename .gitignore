@@ -21,5 +21,6 @@ rapid_radar/dist/
 # Environment
 .env
 
-# DOCS
+
+# Dokumentasi lokal
 docs/
