@@ -1,30 +1,26 @@
-# 🛡️ R.A.P.I.D.
-### Resilient Automated Prevention & Intrusion Defense
-**Unified Active Defense & Forensic Platform — Anti-AI Blue Team Edition**
+# 🛡️ R.A.P.I.D. — Resilient Automated Prevention & Intrusion Defense
 
-![Rust](https://img.shields.io/badge/Rust-Workspace-orange?logo=rust)
-![Go](https://img.shields.io/badge/Go-Labyrinth-00ADD8?logo=go)
-![Python](https://img.shields.io/badge/Python-FastAPI%20%2B%20DuckDB-3776AB?logo=python)
-![TypeScript](https://img.shields.io/badge/TypeScript-React%20%2B%20Vite-3178C6?logo=typescript)
-![Status](https://img.shields.io/badge/Status-In%20Development%20(Fase%201)-blue)
+**Unified Active Defense & Forensic Platform** — Sistem pertahanan siber aktif (*Blue Team*) yang memadukan kecepatan pemrosesan paralel **Rust**, server labirin tipuan **Go**, otak analisis forensik **Python + DuckDB**, serta pusat kendali visual **TypeScript (React)** dalam satu arsitektur monorepo terpadu.
 
----
-
-## 📖 Tentang Proyek
-
-**R.A.P.I.D.** adalah sistem pertahanan siber aktif (*Blue Team*) yang menggabungkan dua lini pertahanan dalam satu siklus intelijen tertutup (*closed-loop intelligence*):
-
-1. **Lini Belakang — Forensik & SOAR Lokal (v1):** Membedah jutaan baris log server secara paralel menggunakan Rust (`PyO3` + `Rayon`), mengorelasinya di DuckDB, melacak profil GeoIP/ISP pelaku, dan melakukan pemblokiran darurat otomatis dengan pengaman *whitelist*.
-2. **Lini Depan — Pertahanan Aktif Anti-AI (v2):** Berdiri sebagai *reverse proxy* aktif dengan **3 Zona Pertahanan**, **Adaptive Friction** berbasis WebAssembly (*Proof-of-Work* bereskalasi), serta **Labirin Dunia Palsu (*AI Tarpit*)** berbasis Go untuk menjebak dan menguras sumber daya penyerang manusia maupun agen AI otomatis.
-
-### 🚦 Konsep 3 Zona Pertahanan
-- **🟢 Zona Hijau (Skor 0–30):** Trafik normal langsung diteruskan ke server asli tanpa hambatan.
-- **🟡 Zona Kuning (Skor 31–70 — *Adaptive Friction*):** Menyisipkan teka-teki *Proof-of-Work* (WebAssembly) tak terlihat yang ringan bagi *browser* manusia (~20 ms), tetapi melumpuhkan skrip bot & agen AI otomatis.
-- **🔴 Zona Merah (Skor >70 / Menyentuh *Canary* — *Labirin Dunia Palsu*):** Mengalihkan penyerang secara diam-diam ke server tiruan Go (*AI Tarpit*) berisi respons lambat dan data palsu ber-**Honey-Token** untuk melacak pelaku lintas IP/VPN.
+![Phase 1 Status](https://img.shields.io/badge/Fase_1-Selesai_(v1.0)-22c55e?style=flat-square)
+![Phase 2 Status](https://img.shields.io/badge/Fase_2-Berikutnya-f59e0b?style=flat-square)
+![Rust](https://img.shields.io/badge/Rust-PyO3_%2B_Rayon-orange?style=flat-square)
+![Go](https://img.shields.io/badge/Go-Labyrinth_Engine-00ADD8?style=flat-square)
+![Python](https://img.shields.io/badge/Python-FastAPI_%2B_DuckDB-3776AB?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-React_%2B_Vite-3178C6?style=flat-square)
 
 ---
 
-## 🏗️ Arsitektur Sistem
+## ✨ Ringkasan Konsep
+
+R.A.P.I.D. dirancang bekerja pada **dua lini waktu pertahanan** dalam satu siklus umpan balik tertutup (*closed-loop intelligence*):
+
+1. **Lini Belakang — Forensic Hunter & SOAR (Fase 1 ✅):** Membedah jutaan baris log server secara paralel menggunakan mesin Rust (`rapid_core`), menyimpan bukti ke gudang analitik lokal **DuckDB**, melacak profil GeoIP/ISP/ASN pelaku, membandingkan performa **Rust vs Python**, serta menjalankan isolasi IP aman berbasis *Whitelist* dan *Mode Dry-Run*.
+2. **Lini Depan — Active Defense Anti-AI (Fase 2 & 3 🚧):** Bertindak sebagai gerbang *reverse proxy* aktif (`rapid_gateway`) dengan **3 Zona Pertahanan** (Hijau → Kuning *Adaptive Friction* WebAssembly PoW → Merah *Labirin Dunia Palsu* berbasis Go) untuk menguras waktu dan kuota token agen AI maupun bot penyerang tanpa mengganggu pengguna asli.
+
+---
+
+## 🏗️ Arsitektur Terpadu
 
 ```mermaid
 flowchart LR
@@ -34,107 +30,149 @@ flowchart LR
     GW -->|Zona Kuning| GW
     GW -->|Zona Merah| Lab[rapid_labyrinth<br/>Go AI Tarpit & Honey-Token]
 
-    Logs[File Log Historis<br/>Server / Firewall] --> Core[rapid_core<br/>Rust PyO3 + Rayon Parser]
+    Logs[File Log Server<br/>1 Juta+ Baris] --> Core[rapid_core<br/>Rust PyO3 + Rayon Parser]
 
-    GW -.->|Event Real-Time| Brain[rapid_brain<br/>Python + DuckDB + Local ML + Responder]
+    GW -.->|Event Real-Time| Brain[rapid_brain<br/>FastAPI + DuckDB + Local ML + Responder]
     Lab -.->|Jejak Labirin & Honey-Token| Brain
-    Core -->|Hasil Parsing Jutaan Log| Brain
+    Core -->|Klasifikasi Ancaman Paralel| Brain
 
-    Brain -->|Update Skor Risiko & Blacklist| GW
-    Brain -->|API & WebSocket| UI[rapid_radar<br/>TypeScript / React Dashboard]
+    Brain -->|Update Skor & Blokir| GW
+    Brain -->|REST API & WebSocket| UI[rapid_radar<br/>React + TypeScript SOC Console]
 ```
 
 ---
 
-## 🧰 Technology Stack
+## ⚡ Highlight Performa (Hasil Uji Fase 1)
 
-| Pilar | Bahasa & Teknologi | Peran Utama |
-| :--- | :--- | :--- |
-| **Rust Workspace** | Rust (`PyO3`, `Rayon`, `Tokio`, `Axum`, `wasm-bindgen`) | Mesin parser jutaan log paralel (`rapid_core`), *reverse proxy* 3 zona (`rapid_gateway`), dan modul *Adaptive Friction* WebAssembly (`rapid_pow`). |
-| **Labyrinth Engine** | Go (Golang) | Server dunia palsu (*AI Tarpit*), penyedia *endpoint* & data tiruan ber-*Honey-Token*, serta penguras waktu/token agen AI penyerang. |
-| **Intelligence & SOAR** | Python (`FastAPI`, `DuckDB`, `scikit-learn`) | Otak analisis terpusat, database forensik lokal, deteksi *Behavioral DNA* (Local ML), pelacak GeoIP/ISP, dan pemblokiran otomatis. |
-| **Unified Dashboard** | TypeScript (`React`, `Vite`, `Oxlint`) | Pusat kendali visual 2 mode: **Live Radar** (peta zona & labirin) dan **Forensic Hunter** (audit log raksasa & *benchmark* Rust vs Python). |
+Pada pengujian lokal terhadap **1.000.000 baris log simulasi** (`server_access.log`, ~96% trafik normal dan ~4% pola serangan):
+
+| Metrik | Hasil Terukur (`rapid_core` Rust + Rayon) |
+| :--- | :--- |
+| **Total Baris Log Diproses** | `1.000.000` baris |
+| **Total Ancaman Terdeteksi** | `~40.000` event (`CANARY_TRAP`, `SQL_INJECTION`, `PATH_TRAVERSAL`, `AUTH_FAILURE`) |
+| **Waktu Eksekusi Mesin Rust** | **~349 ms** (mode `--release`, multi-core paralel) |
 
 ---
 
-## 📂 Struktur Direktori (Monorepo)
+## 📂 Struktur Monorepo
 
 ```text
 RAPID/
-├── rust-workspace/               # Cargo Workspace untuk seluruh modul Rust
-│   ├── Cargo.toml
-│   ├── rapid_core/               # [Fase 1] Ekstensi Python (PyO3 + Rayon) parser jutaan log
-│   ├── rapid_gateway/            # [Fase 2] Reverse Proxy (Tokio + Axum), 3 Zona & Umpan AI
-│   └── rapid_pow/                # [Fase 3] Rust -> WebAssembly (Adaptive Friction PoW)
-├── rapid_labyrinth/              # [Fase 2] Server Labirin Palsu, AI Tarpit & Honey-Token (Go)
-├── rapid_brain/                  # [Fase 1-3] FastAPI, DuckDB Vault, Local ML & GeoIP Responder
-├── rapid_radar/                  # [Fase 1-3] Dasbor Visual React + TypeScript (2 Mode)
-├── demo_kit/                     # Generator 1 juta log & simulator bot/AI untuk demo lokal
-├── docs/                         # Dokumentasi arsitektur & cetak biru proyek
 ├── .gitignore
-└── README.md
+├── README.md
+├── rust-workspace/               # Cargo Workspace untuk seluruh mesin Rust
+│   ├── Cargo.toml
+│   ├── rapid_core/               # [✅ Fase 1] Ekstensi Python (PyO3 + Rayon + Regex)
+│   ├── rapid_gateway/            # [🚧 Fase 2] Reverse Proxy 3 Zona (Tokio + Axum)
+│   └── rapid_pow/                # [🚧 Fase 3] Rust -> WebAssembly Adaptive Friction PoW
+├── rapid_labyrinth/              # [🚧 Fase 2] Server Labirin Palsu, AI Tarpit & Honey-Token (Go)
+│   ├── go.mod
+│   ├── main.go
+│   └── handlers/
+├── rapid_brain/                  # [✅ Fase 1 | 🚧 Fase 2-3] Otak Analisis & SOAR (Python)
+│   ├── main.py                   # Server FastAPI + endpoint scan, benchmark & respons
+│   ├── database.py               # Skema & bulk-load analitik DuckDB (rapid_vault.duckdb)
+│   ├── responder.py              # Pelacak GeoIP/ISP/ASN, pengaman Whitelist & Dry-Run
+│   ├── ml_detector.py            # [🚧 Fase 3] Deteksi anomali Behavioral DNA (Local ML)
+│   ├── requirements.txt
+│   └── data/                     # Database DuckDB & output blocked_ips.conf (di-gitignore)
+├── rapid_radar/                  # [✅ Fase 1] Dasbor SOC Visual (React + TypeScript + Vite)
+│   ├── package.json
+│   └── src/
+│       ├── App.tsx               # Tab Forensic Hunter (aktif) & Live Radar (pratinjau)
+│       ├── App.css
+│       └── types.ts
+└── demo_kit/                     # Data & simulator untuk demonstrasi lokal
+    ├── generate_logs.py          # [✅ Fase 1] Generator 1 juta baris log + serangan sintetis
+    ├── ai_bot_simulator.py       # [🚧 Fase 2-3] Simulator bot & agen AI penyerang
+    └── sample_logs/              # Output server_access.log (di-gitignore)
 ```
 
 ---
 
-## 🗺️ Peta Jalan Pengembangan (Roadmap)
+## 🧩 API Endpoints (`rapid_brain`)
 
-- [x] **Inisialisasi:** Setup monorepo, Cargo Workspace, modul Go, Python `.venv`, dan React + TypeScript (Vite).
-- [ ] **Fase 1 — Fondasi Forensik & Otak Data:**
-  - [ ] Generator 1 juta baris log simulasi (`demo_kit/generate_logs.py`).
-  - [ ] Mesin parser paralel Rust (`rapid_core`) dengan PyO3 + Rayon.
-  - [ ] API FastAPI, DuckDB Vault, & Pelacak GeoIP/ISP (`rapid_brain`).
-  - [ ] Tab *Forensic Hunter* & *benchmark* Rust vs Python di `rapid_radar`.
-- [ ] **Fase 2 — Gerbang Aktif & Labirin Dunia Palsu:**
-  - [ ] Reverse Proxy 3 Zona (`rapid_gateway`).
-  - [ ] Server AI Tarpit & penyebar *Honey-Token* (`rapid_labyrinth`).
-  - [ ] Integrasi *event real-time* ke DuckDB.
-- [ ] **Fase 3 — Penguatan Anti-AI:**
-  - [ ] Modul WebAssembly *Adaptive Friction* bereskalasi (`rapid_pow`).
-  - [ ] *Invisible Decoys* & deteksi anomali *Behavioral DNA* (Local ML).
-  - [ ] Tab *Live Radar* & metrik **AI Attacker Resources Drained**.
+Dokumentasi Swagger interaktif tersedia di `http://127.0.0.1:8000/docs` saat server berjalan.
+
+| Method | Endpoint | Fungsi |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Mengecek status server, kesiapan modul `rapid_core`, dan ketersediaan file log |
+| `POST` | `/api/scan` | Memindai file log menggunakan mesin `rust` atau `python`, lalu menyimpan hasil ke DuckDB |
+| `POST` | `/api/benchmark` | Mengadu kecepatan eksekusi `rapid_core` (Rust) vs Python murni pada file log yang sama |
+| `GET` | `/api/threats` | Mengambil ringkasan kategori ancaman, top IP pelaku (GeoIP/ISP), event terbaru, & riwayat scan |
+| `POST` | `/api/respond/block` | Menjalankan isolasi IP dengan proteksi `WHITELIST_IPS` (mendukung mode `dry_run` maupun aktif) |
 
 ---
 
-## ⚡ Prasyarat & Instalasi Cepat
+## 🚀 Cara Menjalankan (Windows / PowerShell)
 
+### Prasyarat
 Pastikan *toolchain* berikut sudah terpasang di sistem:
-- **Rust & Cargo** (`rustc --version`)
-- **Go** (`go version`)
-- **Python 3.11+** (`python --version`)
-- **Node.js LTS & npm** (`node --version`)
+* **Rust & Cargo** (`rustc --version`, `cargo --version`)
+* **Python 3.10+** (`python --version`)
+* **Node.js LTS & npm** (`node --version`)
+* **Go 1.22+** (`go version`) — untuk Fase 2
 
 ### 1. Clone Repositori
 ```powershell
-git clone https://github.com/<username>/<nama-repo>.git
+git clone [https://github.com/](https://github.com/)<username>/<nama-repo>.git
 cd <nama-repo>
 ```
 
-### 2. Siapkan Lingkungan Python (`rapid_brain`)
+### 2. Siapkan Virtual Environment & Kompilasi `rapid_core` (Rust → Python)
 ```powershell
-cd rapid_brain
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install maturin fastapi uvicorn duckdb
-cd ..
+python -m venv rapid_brain\.venv
+.\rapid_brain\.venv\Scripts\Activate.ps1
+pip install -r rapid_brain\requirements.txt
+
+maturin develop --release -m rust-workspace\rapid_core\Cargo.toml
 ```
 
-### 3. Verifikasi Workspace Rust
+### 3. Generate 1 Juta Baris Log Simulasi
 ```powershell
-cd rust-workspace
-cargo check
-cd ..
+python demo_kit\generate_logs.py
 ```
 
-### 4. Siapkan Dasbor (`rapid_radar`)
+### 4. Jalankan Backend (`rapid_brain`) — Terminal 1
+```powershell
+.\rapid_brain\.venv\Scripts\Activate.ps1
+uvicorn main:app --app-dir rapid_brain --reload --port 8000
+```
+
+### 5. Jalankan Dasbor SOC (`rapid_radar`) — Terminal 2
 ```powershell
 cd rapid_radar
 npm install
 npm run dev
 ```
 
+Buka browser ke **`http://localhost:5173`** untuk mengakses **R.A.P.I.D. Radar**:
+* Klik **⚡ Pindai Cepat (Rust Core)** untuk memproses 1 juta baris log secara instan.
+* Klik **🏁 Benchmark: Rust vs Python** untuk melihat perbandingan performa langsung beserta **Kartu Profil Pelaku** (negara, kota, ISP, ASN).
+* Gunakan sakelar **Mode Dry-Run** untuk menguji simulasi pemblokiran secara aman, atau matikan untuk menulis aturan blokir ke `rapid_brain/data/blocked_ips.conf`.
+
 ---
 
-## ⚠️ Catatan Keamanan
+## 🗺️ Peta Jalan Pengembangan
 
-Proyek ini dikembangkan murni untuk tujuan **pertahanan siber (*Blue Team*)**, riset keamanan defensif, dan simulasi di lingkungan lokal/terisolasi. Seluruh skrip simulasi pada `demo_kit/` hanya ditujukan untuk pengujian terhadap server lokal milik sendiri.
+- [x] **Fase 1 — Fondasi Forensik & Otak Data (`v1.0-phase1`)**
+  - [x] Generator 1 juta baris log simulasi (`demo_kit/generate_logs.py`)
+  - [x] Mesin parser & klasifikasi paralel Rust via PyO3 + Rayon (`rapid_core`)
+  - [x] Gudang forensik DuckDB, pelacak GeoIP/ISP, pengaman *Whitelist* & *Dry-Run* (`rapid_brain`)
+  - [x] API FastAPI lengkap dengan *benchmark* Rust vs Python
+  - [x] Dasbor SOC **Forensic Hunter** di React + TypeScript (`rapid_radar`)
+- [ ] **Fase 2 — Gerbang Pertahanan Aktif & Labirin Dunia Palsu**
+  - [ ] Reverse Proxy 3 Zona berbasis Tokio + Axum (`rapid_gateway`)
+  - [ ] Server Labirin, *AI Tarpit*, dan penyebar *Honey-Token* berbasis Go (`rapid_labyrinth`)
+  - [ ] Streaming *event real-time* (WebSocket) ke tab **Live Radar**
+- [ ] **Fase 3 — Penguatan Anti-AI**
+  - [ ] Modul *Adaptive Friction* WebAssembly *Proof-of-Work* bereskalasi (`rapid_pow`)
+  - [ ] Penyisipan umpan tak terlihat (*Invisible Decoys*) untuk menjebak pemindai AI
+  - [ ] Deteksi anomali *Behavioral DNA* dengan Local ML (`ml_detector.py`)
+  - [ ] Panel metrik **"AI Attacker Resources Drained"** & simulator agen AI (`ai_bot_simulator.py`)
+
+---
+
+## ⚠️ Catatan Penggunaan
+
+Proyek ini dibangun khusus untuk keperluan **pertahanan siber (*Blue Team*), pembelajaran arsitektur poliglot, dan simulasi forensik lokal**. Seluruh pengujian menggunakan data log sintetis dan mode pengaman *Dry-Run* secara bawaan.
