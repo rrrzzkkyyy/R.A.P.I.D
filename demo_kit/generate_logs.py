@@ -5,10 +5,9 @@ from datetime import datetime, timedelta
 OUTPUT_PATH = os.path.join("demo_kit", "sample_logs", "server_access.log")
 TOTAL_LINES = 1_000_000
 
-# IP normal (trafik internal/pengguna biasa)
 NORMAL_IPS = [f"10.0.{i}.{j}" for i in range(1, 5) for j in range(10, 60)]
 
-# IP publik simulasi (DNS publik terkenal agar aman dipakai uji GeoIP/ISP nanti)
+# IP publik untuk simulasi pelacakan GeoIP/ISP secara aman
 SIMULATED_THREAT_IPS = [
     "1.1.1.1",
     "8.8.8.8",

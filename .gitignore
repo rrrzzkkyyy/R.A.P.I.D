@@ -24,3 +24,5 @@ rapid_radar/dist/
 
 # Dokumentasi lokal
 docs/
+
+rapid_brain/data/*.conf
