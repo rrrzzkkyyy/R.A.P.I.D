@@ -20,3 +20,6 @@ rapid_radar/dist/
 
 # Environment
 .env
+
+# DOCS
+docs/
