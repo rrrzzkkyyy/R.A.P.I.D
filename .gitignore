@@ -1,0 +1,22 @@
+﻿# Rust
+rust-workspace/target/
+**/*.rs.bk
+
+# Python
+rapid_brain/.venv/
+**/__pycache__/
+*.pyc
+*.pyd
+*.so
+
+# DuckDB & Log Simulasi Besar
+rapid_brain/data/*.duckdb
+rapid_brain/data/*.duckdb.wal
+demo_kit/sample_logs/*.log
+
+# Node / TypeScript
+rapid_radar/node_modules/
+rapid_radar/dist/
+
+# Environment
+.env

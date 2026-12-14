@@ -1,0 +1,7 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "rapid_core",
+    "rapid_gateway",
+    "rapid_pow",
+]
