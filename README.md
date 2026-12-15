@@ -115,8 +115,8 @@ Pastikan *toolchain* berikut sudah terpasang di sistem:
 
 ### 1. Clone Repositori
 ```powershell
-git clone [https://github.com/](https://github.com/)<username>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/rrrzzkkyyy/R.A.P.I.D.git
+cd RAPID
 ```
 
 ### 2. Siapkan Virtual Environment & Kompilasi `rapid_core` (Rust → Python)
