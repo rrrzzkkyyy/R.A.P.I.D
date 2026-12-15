@@ -46,4 +46,24 @@ button { color: inherit; }
   outline-offset: 3px;
 }
 
-::selection { background: var(--amber); color: #171b17; }
+::selection { background: var(--teal); color: #071815; }
+
+/* Palette: cool graphite for evidence surfaces, teal for active controls, red for threats. */
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  --bg: #0b1116;
+  --panel: #111a21;
+  --panel-raised: #17232b;
+  --line: #2a3943;
+  --text: #edf4f6;
+  --muted: #b0c0c8;
+  --dim: #91a4ae;
+  --teal: #42d6c2;
+  --teal-soft: #8ce9dc;
+  --red: #ff7777;
+  --red-deep: #71383b;
+  --green: #71dfad;
+  --amber: #f1bd68;
+  --amber-soft: #f6d69d;
+}
+body { -webkit-font-smoothing: antialiased; }

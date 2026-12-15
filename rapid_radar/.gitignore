@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 rapid_brain/data/*.conf
+
+.agents/

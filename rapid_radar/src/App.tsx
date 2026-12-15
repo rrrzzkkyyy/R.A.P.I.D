@@ -189,6 +189,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
+          <div className="brand-kicker"><span className="brand-mark" aria-hidden="true">R</span> OPERATIONS / SECURITY INTELLIGENCE</div>
           <h1>
             R.A.P.I.D. <span>RADAR</span>
           </h1>
@@ -230,10 +231,10 @@ export default function App() {
           <section className="control-bar">
             <div className="action-group">
               <button className="btn btn-primary" onClick={handleRustScan} disabled={loading}>
-                {loading ? "Memproses..." : "Pindai log dengan Rust"}
+                {loading ? "Memproses..." : "Pindai Cepat"}
               </button>
               <button className="btn btn-accent" onClick={handleBenchmark} disabled={loading}>
-                {loading ? "Menjalankan benchmark..." : "Bandingkan Rust dan Python"}
+                {loading ? "Menjalankan benchmark..." : "Benchmark Rust vs Python"}
               </button>
             </div>
 
